@@ -31,6 +31,7 @@
     "format": "eslint . --fix",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --emitDeclarationOnly false --noEmit",
+    "attw": "attw --pack .",
     "test": "vitest ./test/unit/*"
   },
   "repository": {

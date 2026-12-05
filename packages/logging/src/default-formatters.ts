@@ -1,6 +1,6 @@
-import { Formatter, LogEvent } from 'src/logger';
-import { environment, getEnv, isNetlify, isVercel, region } from 'src/platform';
-import { isEdgeRuntime } from 'src/runtime';
+import { Formatter, LogEvent } from './logger';
+import { environment, getEnv, isNetlify, isVercel, region } from './platform';
+import { isEdgeRuntime } from './runtime';
 
 interface BasePlatform {
   environment?: string;

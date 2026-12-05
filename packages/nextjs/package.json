@@ -53,6 +53,7 @@
     "format": "eslint . --fix",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --emitDeclarationOnly false --noEmit",
+    "attw": "attw --pack . --profile node16",
     "test": "vitest run ./test/unit/*"
   },
   "keywords": [

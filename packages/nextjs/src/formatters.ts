@@ -1,4 +1,4 @@
-import { serverContextFieldsFormatter } from 'src/context';
-import { frameworkIdentifierFormatter } from 'src/identifier';
+import { serverContextFieldsFormatter } from './context/index';
+import { frameworkIdentifierFormatter } from './identifier';
 
 export const nextJsFormatters = [frameworkIdentifierFormatter, serverContextFieldsFormatter];

@@ -18,7 +18,7 @@ import {
   runWithServerContext,
   startServerContextFieldsFormatter,
   type ServerContextFields,
-} from './context';
+} from './context/index';
 
 const START_REQUEST_SOURCE = 'tanstack-start-request';
 const START_FUNCTION_SOURCE = 'tanstack-start-function';

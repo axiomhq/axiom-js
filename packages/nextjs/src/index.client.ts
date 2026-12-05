@@ -1,2 +1,2 @@
 export * from './identifier';
-export * from './formatters.client';
+export * from './client-formatters';

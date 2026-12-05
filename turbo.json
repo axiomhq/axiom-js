@@ -16,6 +16,10 @@
       "dependsOn": ["^build:cjs"],
       "outputs": ["dist/cjs/**"]
     },
+    "attw": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
     "test": {
       "dependsOn": ["^build", "^build:cjs"]
     },

@@ -1,3 +1,3 @@
-import { frameworkIdentifierFormatter } from 'src/identifier';
+import { frameworkIdentifierFormatter } from './identifier';
 
 export const nextJsFormatters = [frameworkIdentifierFormatter];

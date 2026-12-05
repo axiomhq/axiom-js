@@ -58,6 +58,7 @@ jobs:
       - run: pnpm build && pnpm build:cjs
       - run: pnpm typecheck
       - run: pnpm lint
+      - run: pnpm attw
       - run: pnpm test
 
   preview-release:

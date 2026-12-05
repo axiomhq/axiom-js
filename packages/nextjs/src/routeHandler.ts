@@ -1,10 +1,10 @@
 import { EVENT, Logger, LogLevel } from '@axiomhq/logging';
 import * as next from 'next/server';
-import { runWithServerContext, ServerContextFields } from './context';
-import { getAccessFallbackHTTPStatus, isHTTPAccessFallbackError } from 'src/lib/next-http-errors';
-import { getRedirectStatus, isRedirectError } from 'src/lib/next-redirect-errors';
+import { runWithServerContext, ServerContextFields } from './context/index';
+import { getAccessFallbackHTTPStatus, isHTTPAccessFallbackError } from './lib/next-http-errors';
+import { getRedirectStatus, isRedirectError } from './lib/next-redirect-errors';
 import { NextRequest, NextResponse } from 'next/server';
-import { isEdgeRuntime } from 'src/lib/runtime';
+import { isEdgeRuntime } from './lib/runtime';
 import { appendNextJsAxiomClient } from './identifier';
 
 /**
