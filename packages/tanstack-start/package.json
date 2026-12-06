@@ -72,6 +72,7 @@
     "format": "eslint . --fix",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --emitDeclarationOnly false --noEmit",
+    "attw": "attw --pack . --profile esm-only",
     "test": "vitest run ./test/unit/*"
   },
   "repository": {

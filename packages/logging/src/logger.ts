@@ -1,5 +1,5 @@
-import { defaultFormatters } from 'src/default-formatters';
-import { Transport } from '.';
+import { defaultFormatters } from './default-formatters';
+import { Transport } from './transports/index';
 import { Version, isBrowser } from './runtime';
 import type { StandardSchemaV1 } from './standard-schema';
 
