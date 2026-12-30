@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import {
   createAxiomRouteHandler,
   getLogLevelFromStatusCode,
@@ -8,7 +8,7 @@ import {
   transformRouteHandlerErrorResult,
 } from '../../src/routeHandler';
 import { mockLogger } from '../lib/mock';
-import { EVENT, LogLevel } from '@axiomhq/logging';
+import { EVENT, LogLevel, type Logger } from '@axiomhq/logging';
 import { forbidden, notFound, permanentRedirect, redirect, unauthorized } from 'next/navigation';
 import { axiomClient } from '../../src/identifier';
 
@@ -37,6 +37,54 @@ describe('routeHandler', () => {
 
       const mockReq = new NextRequest('http://example.com/test', { method: 'GET' });
       await expect(wrappedHandler(mockReq, {})).rejects.toThrow(error);
+    });
+
+    it.each([
+      ['redirect()', () => redirect('/path'), LogLevel.info, 307],
+      ['notFound()', () => notFound(), LogLevel.warn, 404],
+      [
+        'an unexpected error',
+        () => {
+          throw new Error('Test error');
+        },
+        LogLevel.error,
+        500,
+      ],
+    ])('should log the request for %s at the level of its status code', async (_name, handler, level, statusCode) => {
+      const log = vi.fn();
+      const withAxiom = createAxiomRouteHandler({ ...mockLogger, log } as unknown as Logger);
+
+      const mockReq = new NextRequest('http://example.com/test', { method: 'GET' });
+      await expect(withAxiom(async () => handler())(mockReq, {})).rejects.toThrow();
+
+      expect(log).toHaveBeenCalledTimes(1);
+      expect(log).toHaveBeenCalledWith(
+        level,
+        expect.stringContaining(`GET /test ${statusCode}`),
+        expect.objectContaining({
+          [EVENT]: expect.objectContaining({ request: expect.objectContaining({ statusCode }) }),
+        }),
+      );
+    });
+
+    it('should keep the after() task pending until error logs are flushed', async () => {
+      let finishFlush = () => {};
+      const flush = vi.fn(() => new Promise<void>((resolve) => (finishFlush = resolve)));
+      const withAxiom = createAxiomRouteHandler({ ...mockLogger, flush } as unknown as Logger);
+      vi.mocked(after).mockClear();
+
+      const mockReq = new NextRequest('http://example.com/test', { method: 'GET' });
+      await expect(withAxiom(vi.fn().mockRejectedValue(new Error('Test error')))(mockReq, {})).rejects.toThrow();
+
+      let settled = false;
+      const task = (vi.mocked(after).mock.calls[0][0] as Promise<void>).then(() => (settled = true));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(flush).toHaveBeenCalledTimes(1);
+      expect(settled).toBe(false);
+
+      finishFlush();
+      await task;
+      expect(settled).toBe(true);
     });
   });
 

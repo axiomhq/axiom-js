@@ -126,7 +126,7 @@ const defaultRouteHandlerOnError = async (logger: Logger, data: ErrorData) => {
     logger.error(data.error.message, data.error);
   }
   const [message, report] = transformRouteHandlerErrorResult(data);
-  logger.log(getLogLevelFromStatusCode(report.statusCsode), message, report);
+  logger.log(getLogLevelFromStatusCode(report[EVENT].request.statusCode), message, report);
   await logger.flush();
 };
 
@@ -212,7 +212,7 @@ export const createAxiomRouteHandler = <TRequestCreateRouteHandler = NextRequest
             if (onError) {
               onError({ req, error, start, end });
             } else {
-              defaultRouteHandlerOnError(logger, { req, error, start, end });
+              await defaultRouteHandlerOnError(logger, { req, error, start, end });
             }
           };
           if (typeof after !== 'undefined') {
